@@ -1,0 +1,15 @@
+volatile variables but better
+
+synchronization is expensive
+Solution: Atomic Variables
+
+single variables.
+-> memory visibility
+-> Atomicity
+thread safe
+limit the scope to a single variable.
+
+Approach: Compare and Swap
+full lop that compares the current variable with a volatile. More efficient than synchronization and
+non-blocking algorithm. "Optimistic locking".
+Good for generating unique numbers.

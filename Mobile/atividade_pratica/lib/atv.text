@@ -1,0 +1,556 @@
+Gabvriel Menegati Aguiar
+
+Exercicio 1:
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(new App());
+}
+
+class App extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: Center(child: Text("Meu Cartao de visitas"))),
+        body: Center(
+          child: Column(
+            children: [
+              Text("Gabriel Menegati Aguiar"),
+              Text("Engenheiro de Software"),
+              Text("gabriel.menegati@hotmail.com"),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+Exercicio 2:
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(new MyStatefulApp());
+}
+
+class MyStatefulApp extends StatefulWidget {
+  @override
+  _MyStatefulAppState createState() => _MyStatefulAppState();
+}
+
+class _MyStatefulAppState extends State<MyStatefulApp> {
+  int count = 0;
+  void incrementCount() {
+    setState(() {
+      count++;
+    });
+  }
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: Text("Contador")),
+        body: Center(child: Column(children: [ Text('$count'),ElevatedButton(onPressed: incrementCount, child: Text("+1"))])),
+      ),
+    );
+  }
+
+}
+
+Exercicio 3:
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(App());
+}
+
+class App extends StatefulWidget {
+  @override
+  MyApp createState() => MyApp();
+}
+
+class MyApp extends State<App> {
+  final _nomeController = TextEditingController();
+
+  void functionPrintarNome() {
+    print(_nomeController.text);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: Text("Atv 3")),
+        body: Center(child: Column(children: [Text('Insira seu nome'), TextField(controller: _nomeController), ElevatedButton(onPressed: functionPrintarNome, child: Text('printar nome'))])),
+      ),
+    );
+  }
+  
+}
+
+Exercicio 4:
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MaterialApp(home: App()));
+}
+
+class App extends StatefulWidget {
+  @override
+  AppState createState() => AppState();
+}
+
+class AppState extends State<App> {
+  final _nomeController = TextEditingController();
+  String nome = '';
+
+  void _salvarNome() {
+    setState(() {
+      nome = _nomeController.text;
+    });
+  }
+
+  
+  void _mostrarSnackBar() {
+    final snackBar = SnackBar(
+      content: Text('Nome inserido: $nome'),
+      duration: const Duration(seconds: 3),
+    );
+    ScaffoldMessenger.of(context).showSnackBar(snackBar);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text("Atv 3")),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Text('Insira seu nome'),
+            TextField(controller: _nomeController),
+            ElevatedButton(
+              onPressed: () {
+                _salvarNome();
+                _mostrarSnackBar();
+              },
+              child: const Text('printar nome'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+Exercicio 5:
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const App());
+}
+
+class App extends StatelessWidget {
+  const App({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: FormularioCadastro(),
+    );
+  }
+}
+
+class FormularioCadastro extends StatefulWidget {
+  @override
+  State<FormularioCadastro> createState() => _FormularioCadastroState();
+}
+
+class _FormularioCadastroState extends State<FormularioCadastro> {
+  final _formKey = GlobalKey<FormState>();
+  final _nomeController = TextEditingController();
+  final _emailController = TextEditingController();
+
+  @override
+  void dispose() {
+    _nomeController.dispose();
+    _emailController.dispose();
+    super.dispose();
+  }
+
+  void _salvar() {
+    if (_formKey.currentState!.validate()) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Dados salvos com sucesso!')),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Formulário de Cadastro')),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            children: [
+              TextFormField(
+                controller: _nomeController,
+                decoration: const InputDecoration(labelText: 'Nome'),
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return 'Informe seu nome';
+                  }
+                  return null;
+                },
+              ),
+              TextFormField(
+                controller: _emailController,
+                decoration: const InputDecoration(labelText: 'E-mail'),
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return 'Informe seu e-mail';
+                  }
+                  return null;
+                },
+              ),
+              const SizedBox(height: 20),
+              ElevatedButton(
+                onPressed: _salvar,
+                child: const Text('Salvar'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+Exercicio 6:
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const App());
+}
+
+class App extends StatelessWidget {
+  const App({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: ListaCompras(),
+    );
+  }
+}
+
+class ListaCompras extends StatelessWidget {
+  final List<String> itens = ['Maçãs', 'Leite', 'Pão', 'Arroz', 'Feijão'];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Lista de Compras')),
+      body: ListView(
+        children: [
+          ListTile(
+            leading: const Icon(Icons.local_grocery_store),
+            title: Text(itens[0]),
+          ),
+          ListTile(
+            leading: const Icon(Icons.local_grocery_store),
+            title: Text(itens[1]),
+          ),
+          ListTile(
+            leading: const Icon(Icons.local_grocery_store),
+            title: Text(itens[2]),
+          ),
+          ListTile(
+            leading: const Icon(Icons.local_grocery_store),
+            title: Text(itens[3]),
+          ),
+          ListTile(
+            leading: const Icon(Icons.local_grocery_store),
+            title: Text(itens[4]),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+Exercicio 7:
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const App());
+}
+
+class App extends StatelessWidget {
+  const App({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: ListaContatos(),
+    );
+  }
+}
+
+class ListaContatos extends StatelessWidget {
+  final List<String> contatos = [
+    'Ana',
+    'Bruno',
+    'Carlos',
+    'Daniela',
+    'Eduardo',
+    'Fernanda',
+    'Gustavo',
+    'Helena',
+    'Igor',
+    'Juliana'
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Lista de Contatos')),
+      body: ListView.builder(
+        itemCount: contatos.length,
+        itemBuilder: (context, index) {
+          return ListTile(
+            leading: const Icon(Icons.person),
+            title: Text(contatos[index]),
+          );
+        },
+      ),
+    );
+  }
+}
+
+Exercicio 8:
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const App());
+}
+
+class App extends StatelessWidget {
+  const App({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: GaleriaImagens(),
+    );
+  }
+}
+
+class GaleriaImagens extends StatelessWidget {
+  final List<String> imagens = [
+    'https://picsum.photos/200/300',
+    'https://picsum.photos/201/300',
+    'https://picsum.photos/202/300',
+    'https://picsum.photos/203/300',
+    'https://picsum.photos/204/300',
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Galeria de Imagens')),
+      body: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: ListView.builder(
+          scrollDirection: Axis.horizontal,
+          itemCount: imagens.length,
+          itemBuilder: (context, index) {
+            return Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8.0),
+              child: Container(
+                width: 150,
+                height: 200,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12),
+                  color: Colors.grey[300],
+                ),
+                clipBehavior: Clip.hardEdge,
+                child: Image.network(
+                  imagens[index],
+                  fit: BoxFit.cover,
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+Exercicio 9:
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const App());
+}
+
+class App extends StatelessWidget {
+  const App({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: AppNotas(),
+    );
+  }
+}
+
+class AppNotas extends StatefulWidget {
+  @override
+  State<AppNotas> createState() => _AppNotasState();
+}
+
+class _AppNotasState extends State<AppNotas> {
+  final List<String> notas = [];
+  final TextEditingController _controller = TextEditingController();
+
+  void _adicionarNota() {
+    if (_controller.text.isNotEmpty) {
+      setState(() {
+        notas.add(_controller.text);
+        _controller.clear();
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('App de Notas')),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          children: [
+            TextField(
+              controller: _controller,
+              decoration: const InputDecoration(
+                labelText: 'Digite sua nota',
+              ),
+            ),
+            const SizedBox(height: 10),
+            ElevatedButton(
+              onPressed: _adicionarNota,
+              child: const Text('Adicionar'),
+            ),
+            const SizedBox(height: 20),
+            Expanded(
+              child: ListView.builder(
+                itemCount: notas.length,
+                itemBuilder: (context, index) {
+                  return ListTile(
+                    leading: const Icon(Icons.note),
+                    title: Text(notas[index]),
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+Exercicio 10:
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const App());
+}
+
+class App extends StatelessWidget {
+  const App({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: AppNotas(),
+    );
+  }
+}
+
+class AppNotas extends StatefulWidget {
+  @override
+  State<AppNotas> createState() => _AppNotasState();
+}
+
+class _AppNotasState extends State<AppNotas> {
+  final List<String> notas = [];
+  final TextEditingController _controller = TextEditingController();
+
+  void _adicionarNota() {
+    if (_controller.text.isNotEmpty) {
+      setState(() {
+        notas.add(_controller.text);
+        _controller.clear();
+      });
+    }
+  }
+
+  void _removerNota(int index) {
+    setState(() {
+      notas.removeAt(index);
+    });
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Nota removida!')),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('App de Notas')),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          children: [
+            TextField(
+              controller: _controller,
+              decoration: const InputDecoration(
+                labelText: 'Digite sua nota',
+              ),
+            ),
+            const SizedBox(height: 10),
+            ElevatedButton(
+              onPressed: _adicionarNota,
+              child: const Text('Adicionar'),
+            ),
+            const SizedBox(height: 20),
+            Expanded(
+              child: ListView.builder(
+                itemCount: notas.length,
+                itemBuilder: (context, index) {
+                  return ListTile(
+                    leading: const Icon(Icons.note),
+                    title: Text(notas[index]),
+                    onTap: () => _removerNota(index),
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+

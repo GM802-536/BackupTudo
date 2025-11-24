@@ -1,0 +1,18 @@
+Synchronize everywhere the variable is accessed
+
+guard same shared mutable with same lock
+
+Synchronizing Static fields: "if a method modifies a static field. you must synchronize access 
+to this field even if the method is typically used only by a single thread
+
+Synchronize only what is needed - Keep synchronized blocks small 
+
+Avoid excessive synchronization
+	Costs: Thread suspension and resumption
+	Lock acquisition and release
+	Ensuring consistent memory visibility
+	Limts JVMs ability to optimize code  execution
+	Lost oppotunities for parallelism in multi-core systems
+
+Not sure? Dont synchronize.
+	

@@ -1,0 +1,11 @@
+Lock unavailable -> Cant access any of objects sync methods
+ 
+No restriction on unsynchronized methods
+
+Static synchronized methods use Class object for lock
+
+	Synchronize everywhere variable is accessed
+
+synchronization = mutual exclusion + reliable thread communication
+
+Guard same shared mutable variable with same lock

@@ -1,0 +1,6 @@
+Locking can guarantee both visibility and mutual exclusion while
+volatile variables can only guarantee visibility
+
+one thread writes and others read -> no race condition
+
+stored in main memory

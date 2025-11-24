@@ -1,0 +1,13 @@
+Race Condtion - Atomicity via Synchronization, Atomic Vartiables
+Memory visibility - Synchronization, Atomic Variables, Volatile
+
+New Requirements: 
+
+Thread Cooperation 
+
+	Naive (via volatile variables)
+	wait() and notify()
+	Java 5 concurrency utilities
+
+Thread Management
+	Java 5 concurrency utilities (Executor Framework)

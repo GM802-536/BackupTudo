@@ -1,0 +1,18 @@
+why cooperative and not forceful stop?
+Forceful stop can leave shared object in incosistend state
+
+Every thread has boolean interrupted status
+interrupt(): sets interrupted status to true
+
+Blocking Methods 
+	Clear interrupted status
+	Throw InterruptedException
+
+
+Stream IO - uninterruptible
+	work around: close stream
+
+Synchronized locks - uninterruptible
+	Use explicit locks instead
+
+NIO - uninterruptible

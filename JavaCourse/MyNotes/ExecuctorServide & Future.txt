@@ -1,0 +1,22 @@
+extends executor:
+	Provides methods for submitting tasks and managing termination
+	better task submission method
+
+future.get blocks until task is completed
+	callable - get returns result
+	runnable - get returns null
+
+callable
+if task does not have to return value - implement runnable (indexer)
+
+running -> shutting down now -> terminated
+	   (no new tasks) 
+
+
+Future instance represents lifecycle of a task.
+
+
+ExecutorService executor = Executors.newFixedThreadPool(10);
+Future future = executor.submit(task);
+future.get();
+executor.shutdown();
